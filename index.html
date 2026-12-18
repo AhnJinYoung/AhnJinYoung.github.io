@@ -177,10 +177,30 @@
     .links span { padding: 0 5px; color: #aaa; }
 
     .project {
+      position: relative;
       padding: 15px 17px;
       border-left: 3px solid #7fa97f;
       background: var(--soft);
     }
+
+    .project-logo {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      display: block;
+      height: 34px;
+      width: auto;
+    }
+
+    .project-logo.app-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 9px;
+      box-shadow: 0 0 0 1px rgba(0,0,0,.08), 0 1px 3px rgba(0,0,0,.12);
+    }
+
+    .project.has-logo .project-title,
+    .project.has-logo .project-meta { padding-right: 96px; }
 
     .project-meta {
       margin-bottom: 7px;
@@ -250,6 +270,10 @@
       .timeline-date { grid-row: 2; }
       .timeline-subtitle { grid-column: 1; }
       .skills-grid { grid-template-columns: 1fr; gap: 2px; }
+      .project-logo { height: 28px; top: 12px; right: 12px; }
+      .project-logo.app-icon { width: 34px; height: 34px; border-radius: 8px; }
+      .project.has-logo .project-title,
+      .project.has-logo .project-meta { padding-right: 76px; }
       .skill-label:not(:first-child) { margin-top: 7px; }
     }
 
@@ -342,7 +366,8 @@
       <h2 id="projects-heading">Projects</h2>
       <hr class="rule">
 
-      <article class="project">
+      <article class="project has-logo">
+        <img class="project-logo" src="assets/lg-logo.svg" alt="LG logo" width="74" height="34">
         <span class="project-title">On-device Vision Model Optimization on Edge TPU</span>
         <div class="project-meta">Industry collaboration with LG</div>
         <ul>
@@ -352,7 +377,8 @@
         </ul>
       </article>
 
-      <article class="project">
+      <article class="project has-logo">
+        <img class="project-logo app-icon" src="assets/snu-now-icon.svg" alt="SNU Now app icon" width="40" height="40">
         <span class="project-title">SNU Now: AI-Powered Social Map for SNU Campus</span>
         <div class="project-meta">Sep 2026 – Present</div>
         <ul>
@@ -369,7 +395,7 @@
       <div class="publication">
         <span class="publication-title">Compositional Diffusion with Hierarchical Latent Cascades</span>
         <div class="authors"><strong class="me">Jinyeong Ahn</strong></div>
-        <div class="venue">Preprint</div>
+        <div class="venue"><em>International Conference on Learning Representations (ICLR)</em>, 2027 (to appear)</div>
       </div>
     </section>
 
@@ -393,9 +419,6 @@
 
         <div class="skill-label">Tools &amp; Systems</div>
         <div>PyTorch, Docker, Kubernetes, Java, Rust, Scala, RISC-V Assembly, Zero-DP</div>
-
-        <div class="skill-label">Robotics</div>
-        <div>&pi;<sub>0</sub> on xArm7 (single arm, 7-DoF), single-arm teleoperation</div>
 
         <div class="skill-label">Languages</div>
         <div>Korean (native), English (fluent · TEPS 501/600)</div>
