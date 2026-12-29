@@ -241,6 +241,67 @@
 
     .skill-label { font-weight: 600; }
 
+    .org {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin: 0 0 21px;
+    }
+
+    .org > .timeline-item { flex: 1; min-width: 0; margin: 0; }
+
+    .org-logo {
+      flex: 0 0 38px;
+      width: 38px;
+      height: 38px;
+      margin-top: 1px;
+      object-fit: contain;
+    }
+
+    .pub {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 18px;
+      align-items: start;
+      padding: 0 0 16px;
+      margin: 0 0 16px;
+      border-bottom: 1px solid #e2e2e2;
+    }
+
+    .pub:last-child { border-bottom: 0; margin-bottom: 4px; }
+
+    .pub-thumb {
+      display: block;
+      width: 200px;
+      height: auto;
+      border-radius: 3px;
+      box-shadow: 0 0 0 1px rgba(0,0,0,.08);
+      background: #fff;
+    }
+
+    .pub .venue { font-style: italic; }
+
+    .pub-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 9px;
+    }
+
+    .pub-btn {
+      display: inline-block;
+      padding: 2px 10px;
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      color: var(--green);
+      font-size: 14px;
+      line-height: 1.5;
+      background: #fff;
+      transition: color .18s ease, border-color .18s ease;
+    }
+
+    .pub-btn:hover, .pub-btn:focus-visible { color: var(--orange); border-color: var(--orange); }
+
     footer {
       margin: 31px 20px 0;
       padding-top: 14px;
@@ -270,6 +331,9 @@
       .timeline-date { grid-row: 2; }
       .timeline-subtitle { grid-column: 1; }
       .skills-grid { grid-template-columns: 1fr; gap: 2px; }
+      .pub { grid-template-columns: 1fr; gap: 10px; }
+      .pub-thumb { width: 100%; max-width: 360px; }
+      .org-logo { flex-basis: 32px; width: 32px; height: 32px; }
       .project-logo { height: 28px; top: 12px; right: 12px; }
       .project-logo.app-icon { width: 34px; height: 34px; border-radius: 8px; }
       .project.has-logo .project-title,
@@ -309,11 +373,14 @@
         <p>
           I am a computer science and engineering student at
           <a href="https://en.snu.ac.kr/" target="_blank" rel="noopener noreferrer">Seoul National University</a>,
-          expecting to graduate in February 2027.
+          expecting to graduate in February 2027. In March 2027, I will join the
+          <a href="https://gsai.snu.ac.kr/" target="_blank" rel="noopener noreferrer">Graduate School of AI</a> at SNU
+          as an integrated M.S./Ph.D. student, advised by
+          <a href="https://ppolon.github.io/" target="_blank" rel="noopener noreferrer">Prof. Jonghyun Choi</a>.
         </p>
         <p>
-          My research interests include robot foundation models, diffusion models, reinforcement learning,
-          and long-horizon generation. I also enjoy studying the mathematical foundations of machine learning.
+          My research interests include dexterous robot manipulation, visuo-tactile robot learning,
+          reinforcement learning, LLM-based embodied agents, and the mathematical foundations of machine learning.
         </p>
       </div>
     </header>
@@ -324,10 +391,25 @@
       <h2 id="education-heading">Education</h2>
       <hr class="rule">
 
-      <div class="timeline-item">
-        <div class="timeline-title">B.S. in Computer Science and Engineering</div>
-        <div class="timeline-date">Expected Feb 2027</div>
-        <div class="timeline-subtitle">Seoul National University · Seoul, South Korea</div>
+      <div class="org">
+        <img class="org-logo" src="assets/snu-emblem.png" alt="Seoul National University emblem" width="38" height="38">
+        <div class="timeline-item">
+          <div class="timeline-title">Integrated M.S./Ph.D. in Artificial Intelligence</div>
+          <div class="timeline-date">Starting Mar 2027</div>
+          <div class="timeline-subtitle">Graduate School of AI, Seoul National University · Seoul, South Korea</div>
+          <ul class="timeline-details">
+            <li>Advisor: <a href="https://ppolon.github.io/" target="_blank" rel="noopener noreferrer">Prof. Jonghyun Choi</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="org">
+        <img class="org-logo" src="assets/snu-emblem.png" alt="Seoul National University emblem" width="38" height="38">
+        <div class="timeline-item">
+          <div class="timeline-title">B.S. in Computer Science and Engineering</div>
+          <div class="timeline-date">Expected Feb 2027</div>
+          <div class="timeline-subtitle">Seoul National University · Seoul, South Korea</div>
+        </div>
       </div>
     </section>
 
@@ -335,31 +417,59 @@
       <h2 id="research-heading">Experience</h2>
       <hr class="rule">
 
-      <div class="timeline-item">
-        <div class="timeline-title">Research Intern @Prof. Nam-Joon Kim's Lab</div>
-        <div class="timeline-date">Dec 2025 – Aug 2026</div>
-        <div class="timeline-subtitle">Seoul National University · Seoul, South Korea</div>
-        <ul class="timeline-details">
-          <li>
-            Built CoMoE, a Mixture-of-Experts LLM trained from scratch (2B total / 500M active parameters),
-            outperforming published MoE architectures at comparable scale (UMoE, MoA) under a matched training budget.
-          </li>
-        </ul>
+      <div class="org">
+        <img class="org-logo" src="assets/mpr-logo.svg" alt="MPR Lab logo" width="38" height="38">
+        <div class="timeline-item">
+          <div class="timeline-title">Research Intern <a href="https://mpr.snu.ac.kr/" target="_blank" rel="noopener">@MPR Lab</a></div>
+          <div class="timeline-date">Sep 2026 – Present</div>
+          <div class="timeline-subtitle">Seoul National University · Seoul, South Korea</div>
+          <ul class="timeline-details">
+            <li>Topic: Tactile-aware robot learning (Advisor: <a href="https://ppolon.github.io/" target="_blank" rel="noopener noreferrer">Prof. Jonghyun Choi</a>)</li>
+          </ul>
+        </div>
       </div>
 
-      <div class="timeline-item">
-        <div class="timeline-title">Research Intern <a href="https://mpr.snu.ac.kr/" target="_blank" rel="noopener">@MPR Lab</a></div>
-        <div class="timeline-date">Sep 2026 – Present</div>
-        <div class="timeline-subtitle">Seoul National University · Seoul, South Korea</div>
-        <ul class="timeline-details">
-          <li>Topic: Tactile-aware robot learning (Advisor: Prof. Jonghyun Choi)</li>
-        </ul>
+      <div class="org">
+        <img class="org-logo" src="assets/alephkids-logo.svg" alt="AlephKids logo" width="38" height="38">
+        <div class="timeline-item">
+          <div class="timeline-title">Part-time Game Developer <a href="https://alephlab.ai/ko" target="_blank" rel="noopener">@AlephLab</a></div>
+          <div class="timeline-date">Jul 2026 – Dec 2026</div>
+        </div>
       </div>
 
-      <div class="timeline-item">
-        <div class="timeline-title">Part-time Game Developer <a href="https://alephlab.ai/ko" target="_blank" rel="noopener">@AlephLab</a></div>
-        <div class="timeline-date">Jul 2026 – Present</div>
+      <div class="org">
+        <img class="org-logo" src="assets/snu-emblem.png" alt="Seoul National University emblem" width="38" height="38">
+        <div class="timeline-item">
+          <div class="timeline-title">Research Intern @Prof. Nam-Joon Kim's Lab</div>
+          <div class="timeline-date">Dec 2025 – Aug 2026</div>
+          <div class="timeline-subtitle">Seoul National University · Seoul, South Korea</div>
+          <ul class="timeline-details">
+            <li>
+              Built CoMoE, a Mixture-of-Experts LLM trained from scratch (2B total / 500M active parameters),
+              outperforming published MoE architectures at comparable scale (UMoE, MoA) under a matched training budget.
+            </li>
+          </ul>
+        </div>
       </div>
+    </section>
+
+    <section aria-labelledby="publications-heading">
+      <h2 id="publications-heading">Publications</h2>
+      <hr class="rule">
+
+      <article class="pub">
+        <a href="https://openreview.net/forum?id=oUED8T9YFR" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+          <img class="pub-thumb" src="assets/hlc-thumb.jpg" alt="" width="200" height="94" loading="lazy">
+        </a>
+        <div>
+          <span class="publication-title">Compositional Diffusion with Hierarchical Latent Cascades</span>
+          <div class="authors"><strong class="me">Jin Yeong Ahn</strong></div>
+          <div class="venue">ICLR 2027 (to appear)</div>
+          <div class="pub-links">
+            <a class="pub-btn" href="https://openreview.net/forum?id=oUED8T9YFR" target="_blank" rel="noopener noreferrer">Paper</a>
+          </div>
+        </div>
+      </article>
     </section>
 
     <section aria-labelledby="projects-heading">
@@ -387,17 +497,6 @@
       </article>
     </section>
 
-    <section aria-labelledby="publications-heading">
-      <h2 id="publications-heading">Publications</h2>
-      <hr class="rule">
-
-      <div class="publication">
-        <span class="publication-title">Compositional Diffusion with Hierarchical Latent Cascades</span>
-        <div class="authors"><strong class="me">Jinyeong Ahn</strong></div>
-        <div class="venue"><em>International Conference on Learning Representations (ICLR)</em>, 2027 (to appear)</div>
-      </div>
-    </section>
-
     <section aria-labelledby="military-heading">
       <h2 id="military-heading">Military Service</h2>
       <hr class="rule">
@@ -409,19 +508,10 @@
       </div>
     </section>
 
-    <section aria-labelledby="skills-heading">
-      <h2 id="skills-heading">Skills</h2>
+    <section aria-labelledby="languages-heading">
+      <h2 id="languages-heading">Languages</h2>
       <hr class="rule">
-      <div class="skills-grid">
-        <div class="skill-label">Programming</div>
-        <div>Python, C</div>
-
-        <div class="skill-label">Tools &amp; Systems</div>
-        <div>PyTorch, Docker, Kubernetes, Java, Rust, Scala, RISC-V Assembly, Zero-DP</div>
-
-        <div class="skill-label">Languages</div>
-        <div>Korean (native), English (fluent · TEPS 501/600)</div>
-      </div>
+      <p style="margin:0">Korean (native) · English (fluent, TEPS 501/600)</p>
     </section>
   </main>
 
