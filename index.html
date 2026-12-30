@@ -240,7 +240,7 @@
     .org {
       display: flex;
       flex-direction: row-reverse;
-      align-items: flex-start;
+      align-items: center;
       gap: 14px;
       margin: 0 0 21px;
     }
@@ -251,15 +251,21 @@
       flex: 0 0 42px;
       width: 42px;
       height: 42px;
-      margin-top: 2px;
       object-fit: contain;
     }
 
     /* With a logo on the right, the date moves into the grey meta line under the title. */
     .org > .timeline-item { display: flex; flex-direction: column; }
     .org .timeline-title { order: 1; margin-bottom: 1px; }
-    .org .timeline-subtitle { order: 2; color: var(--muted); }
-    .org .timeline-date { order: 3; color: var(--muted); }
+    .org .timeline-subtitle { order: 2; color: #4f4f4f; }
+    .org .timeline-date {
+      order: 3;
+      margin-top: 1px;
+      color: #767676;
+      font-size: 14px;
+      font-style: italic;
+      font-variant-numeric: tabular-nums;
+    }
     .org .timeline-details { order: 4; margin-top: 5px; }
 
     .pub {
