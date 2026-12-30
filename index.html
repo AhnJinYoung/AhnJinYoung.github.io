@@ -256,12 +256,11 @@
     }
 
     /* With a logo on the right, the date moves into the grey meta line under the title. */
-    .org > .timeline-item { display: block; }
-    .org .timeline-title { margin-bottom: 1px; }
-    .org .timeline-date,
-    .org .timeline-subtitle { display: inline; color: var(--muted); }
-    .org .timeline-subtitle::before { content: "·"; margin: 0 7px 0 3px; color: #b5b5b5; }
-    .org .timeline-details { margin-top: 5px; }
+    .org > .timeline-item { display: flex; flex-direction: column; }
+    .org .timeline-title { order: 1; margin-bottom: 1px; }
+    .org .timeline-subtitle { order: 2; color: var(--muted); }
+    .org .timeline-date { order: 3; color: var(--muted); }
+    .org .timeline-details { order: 4; margin-top: 5px; }
 
     .pub {
       display: grid;
@@ -347,9 +346,6 @@
       .pub { grid-template-columns: 1fr; gap: 10px; }
       .pub-thumb { width: 100%; }
       .org-logo { flex-basis: 30px; width: 30px; height: 30px; }
-      .org .timeline-date { display: block; }
-      .org .timeline-subtitle { display: block; }
-      .org .timeline-subtitle::before { content: none; }
       .project-logo { height: 24px; margin-left: 10px; }
       .project-logo.app-icon { width: 30px; height: 30px; border-radius: 7px; }
       .skill-label:not(:first-child) { margin-top: 7px; }
